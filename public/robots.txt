@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://acubent.com/sitemap.xml

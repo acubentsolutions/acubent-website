@@ -1,0 +1,9 @@
+{
+  "name": "Acubent",
+  "short_name": "Acubent",
+  "description": "Premium software engineering company — intelligent software, AI solutions, and enterprise applications.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#070b14"
+}

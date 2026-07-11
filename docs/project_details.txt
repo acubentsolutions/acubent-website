@@ -1,0 +1,80 @@
+project---
+ecommerce website
+food delivery system
+butler bot
+Real-time AI chat assistant
+chatsphere( AI chat assistant)
+ChatCompletionService (Semantic Kernel)
+Image OCR
+
+Key Capabilities / working experience--
+Real-time AI chat assistant (ChatGPT-like UX)
+Multi-model support (OpenAI / Azure OpenAI / Gemini)
+Session-based memory (chat continuity)
+File intelligence (PDF, DOCX, Excel, images, code)
+Markdown + code rendering with syntax highlighting
+Streaming responses (token-by-token AI output)
+Distributed caching (Redis-ready)
+Secure backend architecture with ASP.NET Core Identity-ready integration,
+sign in with Google functionality h jo ki more secure h and oauth authentication,
+,Single sign on,
+Or Google pay successfully integrated and different type of payment gateway
+,Using payment processer stripe
+,Login with passkey functionality provides user to  easyly access with their fingerprint
+
+work with different clients wit different - different project
+
+
+TECH STACK (PRODUCTION LEVEL)
+ASP.NET Core MVC / Web API
+C#
+Semantic Kernel (Microsoft.SemanticKernel)
+OpenAI / Azure OpenAI / Google Gemini APIs
+IMemoryCache + Redis (Distributed Cache)
+
+Frontend
+Razor Views (MVC)
+JavaScript (Fetch API)
+Marked.js (Markdown rendering)
+Highlight.js (Code highlighting)
+Bootstrap 5
+
+AI Layer
+ChatCompletionService (Semantic Kernel)
+Prompt Engineering System Prompt
+Multi-provider AI routing
+
+Storage
+SQL Server (AppDbContext)
+Redis (recommended for scaling sessions)
+
+File Processing
+PDF parsing: UglyToad.PdfPig
+Word: DocumentFormat.OpenXml
+Excel: EPPlus
+Image OCR: Tesseract
+Text/code parsing: custom stream reade
+
+⚙️ 4. HOW THIS SYSTEM WORKS (ARCHITECTURE)
+User → UI (Razor Chat)
+     → ChattingController
+     → Cache (Session Memory)
+     → AI Router (OpenAI / Gemini / Azure)
+     → Semantic Kernel
+     → Response Stream
+     → UI Render (Markdown + Code Highlight)
+	 
+	 
+ Required packages'
+ 
+UglyToad.PdfPig
+DocumentFormat.OpenXml
+EPPlus
+Tesseract
+
+
+
+
+
+
+
