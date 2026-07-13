@@ -24,6 +24,7 @@ type ContactFormData = z.infer<typeof contactSchema>;
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const {
     register,
@@ -35,6 +36,7 @@ export function ContactForm() {
   });
 
   const onSubmit = async (data: ContactFormData) => {
+    setErrorMessage("");
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -42,12 +44,22 @@ export function ContactForm() {
         body: JSON.stringify(data),
       });
 
-      if (!response.ok) throw new Error("Failed to submit");
+      if (!response.ok) {
+        const result = await response.json().catch(() => ({}));
+        throw new Error(
+          typeof result.error === "string" ? result.error : "Failed to submit"
+        );
+      }
 
       setStatus("success");
       reset();
-    } catch {
+    } catch (error) {
       setStatus("error");
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please email us directly at acubenttechnologies@gmail.com"
+      );
     }
   };
 
@@ -67,9 +79,12 @@ export function ContactForm() {
           </div>
         )}
         {status === "error" && (
-          <div className="mb-6 flex items-center gap-3 rounded-lg bg-red-50 border border-red-200 p-4 text-red-800">
+          <div className="mb-6 flex items-center gap-3 rounded-lg bg-red-50 border border-red-200 p-4 text-red-800 dark:bg-red-950/30 dark:border-red-900 dark:text-red-200">
             <AlertCircle className="h-5 w-5 shrink-0" />
-            <p className="text-sm">Something went wrong. Please email us directly at acubenttechnologies@gmail.com</p>
+            <p className="text-sm">
+              {errorMessage ||
+                "Something went wrong. Please email us directly at acubenttechnologies@gmail.com"}
+            </p>
           </div>
         )}
 

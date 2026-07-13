@@ -6,8 +6,9 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/layout/logo";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { navLinks, siteConfig } from "@/lib/site-config";
+import { navLinks } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -46,13 +47,7 @@ export function Navbar() {
         className="container-wide flex h-16 md:h-20 items-center justify-between px-4 sm:px-6 lg:px-8"
         aria-label="Main navigation"
       >
-        <Link
-          href="/"
-          className="font-display text-xl font-bold tracking-tight text-foreground"
-          aria-label={`${siteConfig.name} home`}
-        >
-          {siteConfig.name}
-        </Link>
+        <Logo variant="icon" />
 
         <div className="hidden lg:flex items-center gap-1">
           {navLinks.map((link) => (

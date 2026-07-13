@@ -8,7 +8,8 @@ export const siteConfig = {
   email: "acubenttechnologies@gmail.com",
   phone: "+91 88252 62709",
   phoneRaw: "8825262709",
-  linkedin: "https://linkedin.com/in/acubent",
+  linkedin: "https://www.linkedin.com/company/acubent/",
+  logo: "/api/logo",
   github: "https://github.com/acubent",
   philosophy:
     "Technology should solve business problems, not create complexity.",

@@ -28,7 +28,8 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   ...createMetadata(),
   icons: {
-    icon: "/favicon.svg",
+    icon: "/api/favicon",
+    apple: "/api/logo",
   },
   manifest: "/manifest.json",
 };

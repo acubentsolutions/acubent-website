@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { EmailConfigError, EmailSendError, sendContactEmail } from "@/lib/email";
+
+export const runtime = "nodejs";
 
 const contactSchema = z.object({
   name: z.string().min(2).max(100),
@@ -15,14 +18,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const data = contactSchema.parse(body);
 
-    // In production, integrate with email service (SendGrid, Resend, etc.)
-    // For now, log sanitized submission and return success
-    console.log("Contact form submission:", {
-      name: data.name,
-      email: data.email,
-      subject: data.subject,
-      timestamp: new Date().toISOString(),
-    });
+    await sendContactEmail(data);
 
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (error) {
@@ -32,6 +28,18 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+
+    if (error instanceof EmailConfigError) {
+      console.error("Contact email config error:", error.message);
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+
+    if (error instanceof EmailSendError) {
+      console.error("Contact email send error:", error.message);
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+
+    console.error("Contact email error:", error);
+    return NextResponse.json({ error: "Failed to send message" }, { status: 500 });
   }
 }

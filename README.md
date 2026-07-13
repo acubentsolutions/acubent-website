@@ -68,5 +68,5 @@ Optimized for [Vercel](https://vercel.com) deployment. Set `siteConfig.url` in `
 
 - Email: acubenttechnologies@gmail.com
 - Phone: +91 88252 62709
-- LinkedIn: https://linkedin.com/in/acubent
+- LinkedIn: https://www.linkedin.com/company/acubent/
 - GitHub: https://github.com/acubent

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Github, Linkedin, Mail, Phone } from "lucide-react";
+import { Logo } from "@/components/layout/logo";
 import { footerLinks, siteConfig } from "@/lib/site-config";
 import { Separator } from "@/components/ui/separator";
 
@@ -11,9 +12,7 @@ export function Footer() {
       <div className="container-wide section-padding pb-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
           <div className="lg:col-span-2">
-            <Link href="/" className="font-display text-2xl font-bold tracking-tight">
-              {siteConfig.name}
-            </Link>
+            <Logo imageClassName="h-14 w-14" />
             <p className="mt-4 text-muted-foreground leading-relaxed max-w-sm">
               {siteConfig.usp}
             </p>
