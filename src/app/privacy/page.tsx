@@ -79,7 +79,7 @@ export default function PrivacyPage() {
               <a href={`mailto:${siteConfig.email}`} className="text-primary hover:underline">
                 {siteConfig.email}
               </a>{" "}
-              or {siteConfig.phone}.
+              or {siteConfig.phones.map((p) => p.display).join(" / ")}.
             </p>
           </div>
         </div>

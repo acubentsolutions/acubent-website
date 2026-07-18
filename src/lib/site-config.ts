@@ -6,8 +6,10 @@ export const siteConfig = {
     "Acubent designs and develops intelligent software, AI-powered solutions, enterprise applications, and scalable SaaS products for modern businesses.",
   url: "https://acubent.com",
   email: "acubenttechnologies@gmail.com",
-  phone: "+91 88252 62709",
-  phoneRaw: "8825262709",
+  phones: [
+    { display: "+91 8448119916", raw: "8448119916" },
+    { display: "+91 8826262508", raw: "8826262508" },
+  ],
   linkedin: "https://www.linkedin.com/company/acubent/",
   logo: "/api/logo",
   github: "https://github.com/acubent",

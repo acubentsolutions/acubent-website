@@ -24,13 +24,16 @@ export function Footer() {
                 <Mail className="h-4 w-4" />
                 {siteConfig.email}
               </a>
-              <a
-                href={`tel:${siteConfig.phoneRaw}`}
-                className="inline-flex items-center gap-2 hover:text-primary transition-colors"
-              >
-                <Phone className="h-4 w-4" />
-                {siteConfig.phone}
-              </a>
+              {siteConfig.phones.map((phone) => (
+                <a
+                  key={phone.raw}
+                  href={`tel:${phone.raw}`}
+                  className="inline-flex items-center gap-2 hover:text-primary transition-colors"
+                >
+                  <Phone className="h-4 w-4" />
+                  {phone.display}
+                </a>
+              ))}
             </div>
             <div className="mt-6 flex items-center gap-4">
               <a

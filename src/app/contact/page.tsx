@@ -8,7 +8,7 @@ import { Mail, Phone, MapPin, Linkedin, Github } from "lucide-react";
 export const metadata = createMetadata({
   title: "Contact",
   description:
-    "Contact Acubent for software engineering, AI solutions, and enterprise application development. Email acubenttechnologies@gmail.com or call +91 88252 62709.",
+    "Contact Acubent for software engineering, AI solutions, and enterprise application development. Email acubenttechnologies@gmail.com or call +91 8448119916 / +91 8826262508.",
   path: "/contact",
 });
 
@@ -48,18 +48,25 @@ export default function ContactPage() {
                       </div>
                     </a>
 
-                    <a
-                      href={`tel:${siteConfig.phoneRaw}`}
-                      className="flex items-start gap-4 group"
-                    >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                    <div className="flex items-start gap-4">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                         <Phone className="h-5 w-5" />
                       </div>
                       <div>
                         <p className="font-medium text-sm">Phone</p>
-                        <p className="text-muted-foreground text-sm">{siteConfig.phone}</p>
+                        <div className="space-y-1">
+                          {siteConfig.phones.map((phone) => (
+                            <a
+                              key={phone.raw}
+                              href={`tel:${phone.raw}`}
+                              className="block text-muted-foreground text-sm hover:text-primary transition-colors"
+                            >
+                              {phone.display}
+                            </a>
+                          ))}
+                        </div>
                       </div>
-                    </a>
+                    </div>
 
                     <div className="flex items-start gap-4">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -105,7 +112,7 @@ export default function ContactPage() {
                   <h3 className="font-display font-semibold mb-2">Response time</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     We typically respond within one business day. For urgent inquiries,
-                    call us directly at {siteConfig.phone}.
+                    call us directly at {siteConfig.phones.map((p) => p.display).join(" or ")}.
                   </p>
                 </div>
               </FadeIn>

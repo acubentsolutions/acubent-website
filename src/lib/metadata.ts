@@ -52,7 +52,13 @@ export function organizationJsonLd() {
     legalName: siteConfig.legalName,
     url: siteConfig.url,
     email: siteConfig.email,
-    telephone: siteConfig.phone,
+    contactPoint: siteConfig.phones.map((phone) => ({
+      "@type": "ContactPoint",
+      telephone: phone.display,
+      contactType: "customer service",
+      areaServed: "IN",
+      availableLanguage: ["English", "Hindi"],
+    })),
     description: siteConfig.description,
     sameAs: [siteConfig.linkedin, siteConfig.github],
     areaServed: [
