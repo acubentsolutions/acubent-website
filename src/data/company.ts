@@ -38,8 +38,8 @@ export const trustIndicators = [
 export const statistics = [
   { value: 5, suffix: "+", label: "Projects Delivered" },
   { value: 10, suffix: "+", label: "Technologies Mastered" },
-  { value: 2, suffix: "+", label: "Industries Served" },
-  { value: 99, suffix: "%", label: "Client Retention Focus" },
+  { value: 8, suffix: "+", label: "Industries Served" },
+  { value: 90, suffix: "%", label: "Client Retention Focus" },
 ] as const;
 
 export const whyAcubent = [
