@@ -36,9 +36,9 @@ export const trustIndicators = [
 ] as const;
 
 export const statistics = [
-  { value: 50, suffix: "+", label: "Projects Delivered" },
-  { value: 15, suffix: "+", label: "Technologies Mastered" },
-  { value: 8, suffix: "+", label: "Industries Served" },
+  { value: 5, suffix: "+", label: "Projects Delivered" },
+  { value: 10, suffix: "+", label: "Technologies Mastered" },
+  { value: 2, suffix: "+", label: "Industries Served" },
   { value: 99, suffix: "%", label: "Client Retention Focus" },
 ] as const;
 
